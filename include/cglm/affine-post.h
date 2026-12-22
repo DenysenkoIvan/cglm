@@ -119,18 +119,17 @@ glm_translated_z(mat4 m, float z) {
 CGLM_INLINE
 void
 glm_rotated_x(CGLM_CONST mat4 m, float angle, mat4 dest) {
-  CGLM_ALIGN_MAT mat4 t = GLM_MAT4_IDENTITY_INIT;
-  float c, s;
+  float c = cosf(angle), s = sinf(angle);
+  CGLM_ALIGN(16) vec4 c4 = {1.0f, c, c, 1.0f}, s4 = {0.0f, -s, s, 0.0f};
+  int i;
 
-  c = cosf(angle);
-  s = sinf(angle);
+  for (i = 0; i < 4; i++) {
+    CGLM_ALIGN(16) vec4 v = {0.0f, m[i][2], m[i][1], 0.0f};
 
-  t[1][1] =  c;
-  t[1][2] =  s;
-  t[2][1] = -s;
-  t[2][2] =  c;
-
-  glm_mul_rot(t, m, dest);
+    glm_vec4_mul(v, s4, v);
+    glm_vec4_muladd(m[i], c4, v);
+    glm_vec4_copy(v, dest[i]);
+  }
 }
 
 /*!
@@ -146,18 +145,17 @@ glm_rotated_x(CGLM_CONST mat4 m, float angle, mat4 dest) {
 CGLM_INLINE
 void
 glm_rotated_y(CGLM_CONST mat4 m, float angle, mat4 dest) {
-  CGLM_ALIGN_MAT mat4 t = GLM_MAT4_IDENTITY_INIT;
-  float c, s;
+  float c = cosf(angle), s = sinf(angle);
+  CGLM_ALIGN(16) vec4 c4 = {c, 1.0f, c, 1.0f}, s4 = {s, 0.0f, -s, 0.0f};
+  int i;
 
-  c = cosf(angle);
-  s = sinf(angle);
+  for (i = 0; i < 4; i++) {
+    CGLM_ALIGN(16) vec4 v = {m[i][2], 0.0f, m[i][0], 0.0f};
 
-  t[0][0] =  c;
-  t[0][2] = -s;
-  t[2][0] =  s;
-  t[2][2] =  c;
-
-  glm_mul_rot(t, m, dest);
+    glm_vec4_mul(v, s4, v);
+    glm_vec4_muladd(m[i], c4, v);
+    glm_vec4_copy(v, dest[i]);
+  }
 }
 
 /*!
@@ -173,18 +171,17 @@ glm_rotated_y(CGLM_CONST mat4 m, float angle, mat4 dest) {
 CGLM_INLINE
 void
 glm_rotated_z(CGLM_CONST mat4 m, float angle, mat4 dest) {
-  CGLM_ALIGN_MAT mat4 t = GLM_MAT4_IDENTITY_INIT;
-  float c, s;
+  float c = cosf(angle), s = sinf(angle);
+  CGLM_ALIGN(16) vec4 c4 = {c, c, 1.0f, 1.0f}, s4 = {-s, s, 0.0f, 0.0f};
+  int i;
 
-  c = cosf(angle);
-  s = sinf(angle);
+  for (i = 0; i < 4; i++) {
+    CGLM_ALIGN(16) vec4 v = {m[i][1], m[i][0], 0.0f, 0.0f};
 
-  t[0][0] =  c;
-  t[0][1] =  s;
-  t[1][0] = -s;
-  t[1][1] =  c;
-
-  glm_mul_rot(t, m, dest);
+    glm_vec4_mul(v, s4, v);
+    glm_vec4_muladd(m[i], c4, v);
+    glm_vec4_copy(v, dest[i]);
+  }
 }
 
 /*!
@@ -201,6 +198,7 @@ void
 glm_rotated(mat4 m, float angle, const vec3 axis) {
   CGLM_ALIGN_MAT mat4 rot;
   glm_rotate_make(rot, angle, axis);
+  glm_mat4_mulv(rot, m[3], rot[3]);
   glm_mul_rot(rot, m, m);
 }
 

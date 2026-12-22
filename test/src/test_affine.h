@@ -424,6 +424,50 @@ TEST_IMPL(GLM_PREFIX, rotate) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, rotated) {
+  mat4 m1, m2, rot;
+  vec3 axis = {1.0f, 2.0f, 3.0f};
+
+  glm_translate_make(m1, (vec3){1.0f, 2.0f, 3.0f});
+  glm_rotate(m1, 0.5f, GLM_YUP);
+  glm_rotate_make(rot, 0.7f, axis);
+  glm_mat4_mul(rot, m1, m2);
+  GLM(rotated)(m1, 0.7f, axis);
+  ASSERTIFY(test_assert_mat4_eq(m1, m2))
+
+  glm_translate_make(m1, (vec3){1.0f, 2.0f, 3.0f});
+  GLM(rotated)(m1, GLM_PI_2f, GLM_ZUP);
+  ASSERT(test_eq(m1[3][0], -2.0f))
+  ASSERT(test_eq(m1[3][1],  1.0f))
+  ASSERT(test_eq(m1[3][2],  3.0f))
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, rotated_xyz) {
+  mat4 m1, m2, m3, rot;
+
+  glm_translate_make(m1, (vec3){1.0f, 2.0f, 3.0f});
+  glm_rotate(m1, 0.5f, (vec3){1.0f, 2.0f, 3.0f});
+
+  glm_rotate_make(rot, 0.7f, GLM_XUP);
+  glm_mat4_mul(rot, m1, m2);
+  GLM(rotated_x)(m1, 0.7f, m3);
+  ASSERTIFY(test_assert_mat4_eq(m2, m3))
+
+  glm_rotate_make(rot, 0.7f, GLM_YUP);
+  glm_mat4_mul(rot, m1, m2);
+  GLM(rotated_y)(m1, 0.7f, m3);
+  ASSERTIFY(test_assert_mat4_eq(m2, m3))
+
+  glm_rotate_make(rot, 0.7f, GLM_ZUP);
+  glm_mat4_mul(rot, m1, m2);
+  GLM(rotated_z)(m1, 0.7f, m3);
+  ASSERTIFY(test_assert_mat4_eq(m2, m3))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, rotate_at) {
   mat4 m1 = GLM_MAT4_IDENTITY_INIT;
   vec4 v1 = {1.0f, 0.0f, 0.0f, 1.0f};

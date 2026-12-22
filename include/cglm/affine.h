@@ -115,7 +115,7 @@ CGLM_INLINE
 void
 glm_rotate_make(mat4 m, float angle, const vec3 axis) {
   CGLM_ALIGN(8) vec3 axisn, v, vs;
-  float c;
+  float c, xy, xz, yz;
 
   c = cosf(angle);
 
@@ -123,13 +123,21 @@ glm_rotate_make(mat4 m, float angle, const vec3 axis) {
   glm_vec3_scale(axisn, 1.0f - c, v);
   glm_vec3_scale(axisn, sinf(angle), vs);
 
-  glm_vec3_scale(axisn, v[0], m[0]);
-  glm_vec3_scale(axisn, v[1], m[1]);
-  glm_vec3_scale(axisn, v[2], m[2]);
+  xy = axisn[0] * v[1];
+  xz = axisn[0] * v[2];
+  yz = axisn[1] * v[2];
 
-  m[0][0] += c;       m[1][0] -= vs[2];   m[2][0] += vs[1];
-  m[0][1] += vs[2];   m[1][1] += c;       m[2][1] -= vs[0];
-  m[0][2] -= vs[1];   m[1][2] += vs[0];   m[2][2] += c;
+  m[0][0] = axisn[0] * v[0] + c;
+  m[0][1] = xy + vs[2];
+  m[0][2] = xz - vs[1];
+
+  m[1][0] = xy - vs[2];
+  m[1][1] = axisn[1] * v[1] + c;
+  m[1][2] = yz + vs[0];
+
+  m[2][0] = xz + vs[1];
+  m[2][1] = yz - vs[0];
+  m[2][2] = axisn[2] * v[2] + c;
 
   m[0][3] = m[1][3] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;
   m[3][3] = 1.0f;
