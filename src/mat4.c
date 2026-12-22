@@ -11,7 +11,7 @@
 CGLM_EXPORT
 void
 glmc_mat4_ucopy(CGLM_CONST mat4 mat, mat4 dest) {
-  glm_mat4_copy(mat, dest);
+  glm_mat4_ucopy(mat, dest);
 }
 
 CGLM_EXPORT
