@@ -983,6 +983,31 @@ TEST_IMPL(GLM_PREFIX, quat_nlerp) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, quat_slerp_longest) {
+  versor q1, q2, q3, q4;
+
+  glm_quatv(q1, 1.0f, GLM_ZUP);
+  glm_quatv(q2, 1.0005f, GLM_ZUP);
+  glm_quatv(q4, 1.00025f, GLM_ZUP);
+
+  GLM(quat_slerp_longest)(q1, q2, 0.5f, q3);
+  ASSERT(test_eq(glm_quat_norm(q3), 1.0f))
+  ASSERT(test_eq(fabsf(glm_quat_dot(q3, q4)), 1.0f))
+
+  glm_vec4_negate(q2);
+  GLM(quat_slerp_longest)(q1, q2, 0.5f, q3);
+  ASSERT(test_eq(glm_quat_norm(q3), 1.0f))
+  ASSERT(test_eq(fabsf(glm_quat_dot(q3, q4)), 1.0f))
+
+  glm_quatv(q2, 2.0f, GLM_ZUP);
+  GLM(quat_slerp_longest)(q1, q2, 0.0f, q3);
+  ASSERT(test_eq(fabsf(glm_quat_dot(q3, q1)), 1.0f))
+  GLM(quat_slerp_longest)(q1, q2, 1.0f, q3);
+  ASSERT(test_eq(fabsf(glm_quat_dot(q3, q2)), 1.0f))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, quat_slerp) {
   versor q1, q2, q3, q4;
   vec3 v1 = {10.0f, 0.0f, 0.0f}, v2;
