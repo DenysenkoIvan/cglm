@@ -1289,6 +1289,17 @@ TEST_IMPL(GLM_PREFIX, vec3_ortho) {
 
   ASSERT(test_eq(a, GLM_PI_2f))
 
+  v4[0] = 1.0f;
+  v4[1] = 0.0f;
+  v4[2] = 2.0f;
+  GLM(vec3_ortho)(v4, v8);
+  ASSERT(glm_vec3_norm(v8) > 0.5f)
+  ASSERT(test_eq(glm_vec3_dot(v4, v8), 0.0f))
+
+  GLM(vec3_ortho)((vec3){0.0f, 1.0f, 0.0f}, v7);
+  GLM(vec3_ortho)((vec3){-0.000001f, 1.0f, -0.000001f}, v8);
+  ASSERTIFY(test_assert_vec3_eq(v7, v8))
+
   TEST_SUCCESS
 }
 

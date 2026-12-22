@@ -923,10 +923,12 @@ glm_vec3_minv(const vec3 a, const vec3 b, vec3 dest) {
 CGLM_INLINE
 void
 glm_vec3_ortho(const vec3 v, vec3 dest) {
-  float ignore;
-  float f      = modff(fabsf(v[0]) + 0.5f, &ignore);
-  vec3  result = {-v[1], v[0] - f * v[2], f * v[1]};
-  glm_vec3_copy(result, dest);
+  float x = v[0], y = v[1], z = v[2];
+  bool  c = fabsf(x) + fabsf(y) > fabsf(z);
+
+  dest[0] = c ? -y : 0.0f;
+  dest[1] = c ?  x : -z;
+  dest[2] = c ? 0.0f : y;
 }
 
 /*!
