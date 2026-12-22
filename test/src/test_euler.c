@@ -41,5 +41,21 @@ TEST_IMPL(euler) {
   glmc_euler_xyz(outAngles, rot2);
   ASSERTIFY(test_assert_mat4_eq(rot1, rot2))
 
+  inAngles[0] = 0.5f;
+  inAngles[1] = 1.5705f;
+  inAngles[2] = 0.3f;
+
+  glm_euler_xyz(inAngles, rot1);
+  glmc_euler_angles(rot1, outAngles);
+  glmc_euler_xyz(outAngles, rot2);
+  ASSERTIFY(test_assert_mat4_eq(rot1, rot2))
+
+  inAngles[1] = GLM_PI_2f;
+  inAngles[2] = 0.0f;
+
+  glm_euler_xyz(inAngles, rot1);
+  glmc_euler_angles(rot1, outAngles);
+  ASSERTIFY(test_assert_vec3_eq(inAngles, outAngles))
+
   TEST_SUCCESS
 }

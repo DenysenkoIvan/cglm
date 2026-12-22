@@ -98,33 +98,23 @@ glm_euler_order(const int ord[3]) {
 CGLM_INLINE
 void
 glm_euler_angles(CGLM_CONST mat4 m, vec3 dest) {
-  float m00, m01, m10, m11, m20, m21, m22;
-  float thetaX, thetaY, thetaZ;
+  float m01, m02, m11, m12, m20, m21, m22, cosY;
 
-  m00 = m[0][0];  m10 = m[1][0];  m20 = m[2][0];
-  m01 = m[0][1];  m11 = m[1][1];  m21 = m[2][1];
+  m01 = m[0][1];  m11 = m[1][1];  m20 = m[2][0];
+  m02 = m[0][2];  m12 = m[1][2];  m21 = m[2][1];
                                   m22 = m[2][2];
 
-  if (m20 < 1.0f) {
-    if (m20 > -1.0f) {
-      thetaY = asinf(m20);
-      thetaX = atan2f(-m21, m22);
-      thetaZ = atan2f(-m10, m00);
-    } else { /* m20 == -1 */
-      /* Not a unique solution */
-      thetaY = -GLM_PI_2f;
-      thetaX = -atan2f(m01, m11);
-      thetaZ =  0.0f;
-    }
-  } else { /* m20 == +1 */
-    thetaY = GLM_PI_2f;
-    thetaX = atan2f(m01, m11);
-    thetaZ = 0.0f;
+  cosY = sqrtf(m21 * m21 + m22 * m22);
+
+  /* gimbal lock: X and Z rotate around the same axis, use X for both */
+  if (cosY < GLM_FLT_EPSILON) {
+    m21 = -m20 * m01;
+    m22 = m11;
   }
 
-  dest[0] = thetaX;
-  dest[1] = thetaY;
-  dest[2] = thetaZ;
+  dest[0] = atan2f(-m21, m22);
+  dest[1] = atan2f(m20, cosY);
+  dest[2] = atan2f(m22 * m01 - m21 * m02, m22 * m11 - m21 * m12);
 }
 
 /*!
