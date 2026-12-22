@@ -224,32 +224,12 @@ glm_frustum_corners_at(CGLM_CONST vec4 corners[8],
                        float splitDist,
                        float farDist,
                        vec4  planeCorners[4]) {
-  vec4  corner;
-  float dist, sc;
+  float t = splitDist / farDist;
 
-  /* because distance and scale is same for all */
-  dist = glm_vec3_distance(corners[GLM_RTF], corners[GLM_RTN]);
-  sc   = dist * (splitDist / farDist);
-
-  /* left bottom */
-  glm_vec4_sub(corners[GLM_LBF], corners[GLM_LBN], corner);
-  glm_vec4_scale_as(corner, sc, corner);
-  glm_vec4_add(corners[GLM_LBN], corner, planeCorners[0]);
-
-  /* left top */
-  glm_vec4_sub(corners[GLM_LTF], corners[GLM_LTN], corner);
-  glm_vec4_scale_as(corner, sc, corner);
-  glm_vec4_add(corners[GLM_LTN], corner, planeCorners[1]);
-
-  /* right top */
-  glm_vec4_sub(corners[GLM_RTF], corners[GLM_RTN], corner);
-  glm_vec4_scale_as(corner, sc, corner);
-  glm_vec4_add(corners[GLM_RTN], corner, planeCorners[2]);
-
-  /* right bottom */
-  glm_vec4_sub(corners[GLM_RBF], corners[GLM_RBN], corner);
-  glm_vec4_scale_as(corner, sc, corner);
-  glm_vec4_add(corners[GLM_RBN], corner, planeCorners[3]);
+  glm_vec4_lerp(corners[GLM_LBN], corners[GLM_LBF], t, planeCorners[0]);
+  glm_vec4_lerp(corners[GLM_LTN], corners[GLM_LTF], t, planeCorners[1]);
+  glm_vec4_lerp(corners[GLM_RTN], corners[GLM_RTF], t, planeCorners[2]);
+  glm_vec4_lerp(corners[GLM_RBN], corners[GLM_RBF], t, planeCorners[3]);
 }
 
 #endif /* cglm_frustum_h */

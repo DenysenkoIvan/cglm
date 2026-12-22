@@ -374,9 +374,11 @@ TEST_DECLARE(glmc_camera_decomp)
 
 TEST_DECLARE(glm_frustum)
 TEST_DECLARE(glm_look_far)
+TEST_DECLARE(glm_frustum_corners_at)
 
 TEST_DECLARE(glmc_frustum)
 TEST_DECLARE(glmc_look_far)
+TEST_DECLARE(glmc_frustum_corners_at)
 
 /* project */
 TEST_DECLARE(glm_unprojecti)
@@ -1621,9 +1623,11 @@ TEST_LIST {
   
   TEST_ENTRY(glm_frustum)
   TEST_ENTRY(glm_look_far)
+  TEST_ENTRY(glm_frustum_corners_at)
   
   TEST_ENTRY(glmc_frustum)
   TEST_ENTRY(glmc_look_far)
+  TEST_ENTRY(glmc_frustum_corners_at)
   
   /* project */
   TEST_ENTRY(glm_unprojecti)

@@ -130,3 +130,21 @@ TEST_IMPL(GLM_PREFIX, look_far) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, frustum_corners_at) {
+  mat4 proj, inv;
+  vec4 corners[8], plane[4];
+  int  i;
+
+  glm_frustum(-1.2f, 0.8f, -1.1f, 1.0f, 1.0f, 100.0f, proj);
+  glm_mat4_inv(proj, inv);
+  glm_frustum_corners(inv, corners);
+
+  GLM(frustum_corners_at)(corners, 20.0f, 100.0f, plane);
+
+  for (i = 0; i < 4; i++) {
+    ASSERT(fabsf(fabsf(plane[i][2]) - 20.8f) < 0.01f)
+  }
+
+  TEST_SUCCESS
+}
