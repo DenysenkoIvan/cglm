@@ -201,6 +201,27 @@ TEST_IMPL(GLM_PREFIX, quat_from_vecs) {
   GLM(quat_from_vecs)(v13, v1, q7);
   ASSERTIFY(test_assert_quat_eq_identity(q7))
 
+  {
+    vec3   a = {1.0f, 0.0f, 0.0f}, b = {cosf(0.004f), sinf(0.004f), 0.0f}, v;
+    versor q;
+
+    GLM(quat_from_vecs)(a, b, q);
+    glm_quat_rotatev(q, a, v);
+    ASSERTIFY(test_assert_vec3_eq(v, b))
+
+    GLM(quat_from_vecs)(a, a, q);
+    ASSERTIFY(test_assert_quat_eq_identity(q))
+  }
+
+  {
+    vec3   a = {1.0f, 0.0f, 0.0f}, b = {-cosf(0.004f), sinf(0.004f), 0.0f}, v;
+    versor q;
+
+    GLM(quat_from_vecs)(a, b, q);
+    glm_quat_rotatev(q, a, v);
+    ASSERTIFY(test_assert_vec3_eq(v, b))
+  }
+
   TEST_SUCCESS
 }
 

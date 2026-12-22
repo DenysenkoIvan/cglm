@@ -202,25 +202,22 @@ glm_quat_copy(const versor q, versor dest) {
 CGLM_INLINE
 void
 glm_quat_from_vecs(const vec3 a, const vec3 b, versor dest) {
-  CGLM_ALIGN(8) vec3 axis;
-  float cos_theta;
-  float cos_half_theta;
+  CGLM_ALIGN(16) versor q;
+  CGLM_ALIGN(8) vec3 sum, diff;
 
-  cos_theta = glm_vec3_dot(a, b);
-  if (cos_theta >= 1.f - GLM_FLT_EPSILON) {  /*  a ∥ b  */
-    glm_quat_identity(dest);
-    return;
-  }
-  if (cos_theta < -1.f + GLM_FLT_EPSILON) {  /*  angle(a, b) = π  */
-    glm_vec3_ortho(a, axis);
-    cos_half_theta = 0.f;                    /*  cos π/2 */
-  } else {
-    glm_vec3_cross(a, b, axis);
-    cos_half_theta = 1.0f + cos_theta;       /*  cos 0 + cos θ  */
+  glm_vec3_add(a, b, sum);
+  glm_vec3_sub(b, a, diff);
+
+  glm_vec3_cross(sum, diff, q);
+  q[3] = glm_vec3_norm2(sum);
+
+  if (q[3] < FLT_EPSILON * glm_vec3_norm2(diff)) {  /*  angle(a, b) = π  */
+    glm_vec3_ortho(a, q);
+    q[3] = 0.0f;
   }
 
-  glm_quat_init(dest, axis[0], axis[1], axis[2], cos_half_theta);
-  glm_quat_normalize(dest);
+  glm_quat_normalize(q);
+  glm_quat_copy(q, dest);
 }
 
 /*!
