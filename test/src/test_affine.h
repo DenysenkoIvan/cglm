@@ -468,6 +468,25 @@ TEST_IMPL(GLM_PREFIX, rotated_xyz) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, rotated_at) {
+  mat4 m1;
+  vec3 pivot = {1.0f, 2.0f, 0.0f};
+
+  glm_translate_make(m1, pivot);
+  GLM(rotated_at)(m1, pivot, GLM_PI_2f, GLM_ZUP);
+  ASSERT(test_eq(m1[3][0], 1.0f))
+  ASSERT(test_eq(m1[3][1], 2.0f))
+  ASSERT(test_eq(m1[3][2], 0.0f))
+
+  glm_translate_make(m1, (vec3){2.0f, 2.0f, 0.0f});
+  GLM(rotated_at)(m1, pivot, GLM_PI_2f, GLM_ZUP);
+  ASSERT(test_eq(m1[3][0], 1.0f))
+  ASSERT(test_eq(m1[3][1], 3.0f))
+  ASSERT(test_eq(m1[3][2], 0.0f))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, rotate_at) {
   mat4 m1 = GLM_MAT4_IDENTITY_INIT;
   vec4 v1 = {1.0f, 0.0f, 0.0f, 1.0f};

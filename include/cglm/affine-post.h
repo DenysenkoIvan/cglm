@@ -216,13 +216,16 @@ glm_rotated(mat4 m, float angle, const vec3 axis) {
 CGLM_INLINE
 void
 glm_rotated_at(mat4 m, const vec3 pivot, float angle, const vec3 axis) {
-  CGLM_ALIGN(8) vec3 pivotInv;
+  CGLM_ALIGN_MAT mat4 rot;
 
-  glm_vec3_negate_to(pivot, pivotInv);
+  glm_rotate_make(rot, angle, axis);
+  glm_vec3_copy(pivot, rot[3]);
 
-  glm_translated(m, pivot);
-  glm_rotated(m, angle, axis);
-  glm_translated(m, pivotInv);
+  glm_vec4_muladds(rot[0], m[3][0] - pivot[0], rot[3]);
+  glm_vec4_muladds(rot[1], m[3][1] - pivot[1], rot[3]);
+  glm_vec4_muladds(rot[2], m[3][2] - pivot[2], rot[3]);
+
+  glm_mul_rot(rot, m, m);
 }
 
 /*!
