@@ -725,18 +725,20 @@ glm_vec3_crossn(const vec3 a, const vec3 b, vec3 dest) {
 CGLM_INLINE
 float
 glm_vec3_angle(const vec3 a, const vec3 b) {
-  float norm, dot;
+  CGLM_ALIGN(8) vec3 n, c;
+  float x, y;
 
-  /* maybe compiler generate approximation instruction (rcp) */
-  norm = 1.0f / (glm_vec3_norm(a) * glm_vec3_norm(b));
-  dot  = glm_vec3_dot(a, b) * norm;
+  glm_vec3_normalize_to(a, n);
+  glm_vec3_cross(n, b, c);
 
-  if (dot > 1.0f)
+  x = glm_vec3_dot(n, b);
+  y = glm_vec3_norm(c);
+
+  /* zero vectors have no direction */
+  if (x == 0.0f && y == 0.0f)
     return 0.0f;
-  else if (dot < -1.0f)
-    return CGLM_PI;
 
-  return acosf(dot);
+  return atan2f(y, x);
 }
 
 /*!

@@ -913,6 +913,18 @@ TEST_IMPL(GLM_PREFIX, vec3_angle) {
 
   ASSERT(test_eq(a, GLM_PI_2f))
 
+  {
+    vec3 a = {1.0f, 0.0f, 0.0f}, b = {2.0f, 0.0002f, 0.0f},
+         c = {-1e12f, 1e12f, 0.0f};
+
+    ASSERT(fabsf(GLM(vec3_angle)(a, b) - 0.0001f) < 0.000001f)
+    ASSERT(test_eq(GLM(vec3_angle)(a, c), glm_rad(135.0f)))
+    ASSERT(test_eq(GLM(vec3_angle)(a, GLM_VEC3_ZERO), 0.0f))
+    ASSERT(test_eq(GLM(vec3_angle)(GLM_VEC3_ZERO, c), 0.0f))
+    glm_vec3_broadcast(-1.0f, c);
+    ASSERT(test_eq(GLM(vec3_angle)(c, GLM_VEC3_ZERO), 0.0f))
+  }
+
   TEST_SUCCESS
 }
 
