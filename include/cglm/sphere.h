@@ -58,16 +58,22 @@ glm_sphere_transform(const vec4 s, CGLM_CONST mat4 m, vec4 dest) {
 CGLM_INLINE
 void
 glm_sphere_merge(const vec4 s1, const vec4 s2, vec4 dest) {
-  float dist, radii;
+  vec3  v;
+  float dist, diff;
 
-  dist  = glm_vec3_distance(s1, s2);
-  radii = dist + s1[3] + s2[3];
+  glm_vec3_sub(s2, s1, v);
 
-  radii = glm_max(radii, s1[3]);
-  radii = glm_max(radii, s2[3]);
+  dist = glm_vec3_norm(v);
+  diff = s2[3] - s1[3];
 
-  glm_vec3_center(s1, s2, dest);
-  dest[3] = radii;
+  if (dist <= fabsf(diff)) {
+    glm_vec4_ucopy(diff > 0.0f ? s2 : s1, dest);
+    return;
+  }
+
+  glm_vec3_scale(v, 0.5f + 0.5f * diff / dist, v);
+  glm_vec3_add(s1, v, dest);
+  dest[3] = (dist + s1[3] + s2[3]) * 0.5f;
 }
 
 /*!

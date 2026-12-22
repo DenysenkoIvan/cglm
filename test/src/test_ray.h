@@ -33,6 +33,28 @@ TEST_IMPL(GLM_PREFIX, ray_triangle) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, sphere_merge) {
+  vec4 s1 = {0.0f, 0.0f, 0.0f, 1.0f},
+       s2 = {4.0f, 0.0f, 0.0f, 2.0f}, s;
+
+  GLM(sphere_merge)(s1, s2, s);
+  ASSERT(test_eq(s[0], 2.5f))
+  ASSERT(test_eq(s[1], 0.0f))
+  ASSERT(test_eq(s[2], 0.0f))
+  ASSERT(test_eq(s[3], 3.5f))
+
+  GLM(sphere_merge)(s1, s1, s);
+  ASSERTIFY(test_assert_vec4_eq(s, s1))
+
+  s2[3] = 9.0f;
+  GLM(sphere_merge)(s1, s2, s);
+  ASSERTIFY(test_assert_vec4_eq(s, s2))
+  GLM(sphere_merge)(s2, s1, s);
+  ASSERTIFY(test_assert_vec4_eq(s, s2))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, ray_sphere) {
   vec4  sphere = {5.0f, 0.0f, 0.0f, 1.0f}; /* Sphere: center at (5, 0, 0) with radius 1 */
   float t1, t2;
