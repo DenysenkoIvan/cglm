@@ -30,6 +30,15 @@ TEST_IMPL(GLM_PREFIX, ray_triangle) {
   hit = GLM(ray_triangle)(origin, direction, v0, v1, v2, NULL);
   ASSERT(hit);
 
+  {
+    vec3 a = {0.0f, 0.0f, 0.0f}, b = {0.0005f, 0.0f, 0.0f},
+         c = {0.0f, 0.0005f, 0.0f},
+         o = {0.0001f, 0.0001f, 1.0f}, down = {0.0f, 0.0f, -1.0f};
+
+    ASSERT(GLM(ray_triangle)(o, down, a, b, c, &d))
+    ASSERT(test_eq(d, 1.0f))
+  }
+
   TEST_SUCCESS
 }
 

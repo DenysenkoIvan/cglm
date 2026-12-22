@@ -54,7 +54,7 @@ glm_ray_triangle(const vec3 origin,
   glm_vec3_cross(direction, edge2, p);
 
   det = glm_vec3_dot(edge1, p);
-  if (det > -epsilon && det < epsilon)
+  if (fabsf(det) <= epsilon * glm_vec3_norm2(edge1))
     return false;
 
   inv_det = 1.0f / det;
