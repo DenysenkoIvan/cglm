@@ -113,3 +113,20 @@ TEST_IMPL(GLM_PREFIX, camera_decomp) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, look_far) {
+  mat4 view1, view2;
+  vec3 dir = {0.3f, -0.2f, -0.9f};
+  int  i, j;
+
+  GLM(look)((vec3){0.0f, 0.0f, 0.0f}, dir, GLM_YUP, view1);
+  GLM(look)((vec3){100000.0f, 200000.0f, 50000.0f}, dir, GLM_YUP, view2);
+
+  for (i = 0; i < 3; i++) {
+    for (j = 0; j < 3; j++) {
+      ASSERT(test_eq(view1[i][j], view2[i][j]))
+    }
+  }
+
+  TEST_SUCCESS
+}

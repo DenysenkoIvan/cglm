@@ -373,8 +373,10 @@ TEST_DECLARE(glmc_camera_lookat)
 TEST_DECLARE(glmc_camera_decomp)
 
 TEST_DECLARE(glm_frustum)
+TEST_DECLARE(glm_look_far)
 
 TEST_DECLARE(glmc_frustum)
+TEST_DECLARE(glmc_look_far)
 
 /* project */
 TEST_DECLARE(glm_unprojecti)
@@ -1618,8 +1620,10 @@ TEST_LIST {
   TEST_ENTRY(glmc_camera_decomp)
   
   TEST_ENTRY(glm_frustum)
+  TEST_ENTRY(glm_look_far)
   
   TEST_ENTRY(glmc_frustum)
+  TEST_ENTRY(glmc_look_far)
   
   /* project */
   TEST_ENTRY(glm_unprojecti)
