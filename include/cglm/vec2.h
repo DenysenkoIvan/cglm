@@ -281,7 +281,7 @@ glm_vec2_scale_as(const vec2 v, float s, vec2 dest) {
   float norm;
   norm = glm_vec2_norm(v);
 
-  if (CGLM_UNLIKELY(norm < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY(norm == 0.0f)) {
     glm_vec2_zero(dest);
     return;
   }
@@ -545,7 +545,7 @@ glm_vec2_normalize(vec2 v) {
 
   norm = glm_vec2_norm(v);
 
-  if (CGLM_UNLIKELY(norm < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY(norm == 0.0f)) {
     v[0] = v[1] = 0.0f;
     return;
   }
@@ -566,7 +566,7 @@ glm_vec2_normalize_to(const vec2 v, vec2 dest) {
 
   norm = glm_vec2_norm(v);
 
-  if (CGLM_UNLIKELY(norm < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY(norm == 0.0f)) {
     glm_vec2_zero(dest);
     return;
   }

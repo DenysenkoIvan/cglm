@@ -253,6 +253,14 @@ TEST_IMPL(GLM_PREFIX, vec2_scale_as) {
   ASSERT(test_eq(v1[0] * norm, v2[0]))
   ASSERT(test_eq(v1[1] * norm, v2[1]))
 
+  {
+    vec2 v = {0.0f, 1e-10f};
+
+    GLM(vec2_scale_as)(v, 2.0f, v);
+    ASSERT(test_eq(v[0], 0.0f))
+    ASSERT(test_eq(v[1], 2.0f))
+  }
+
   TEST_SUCCESS
 }
 

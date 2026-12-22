@@ -33,7 +33,7 @@ void
 glm_plane_normalize(vec4 plane) {
   float norm;
   
-  if (CGLM_UNLIKELY((norm = glm_vec3_norm(plane)) < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY((norm = glm_vec3_norm(plane)) == 0.0f)) {
     glm_vec4_zero(plane);
     return;
   }

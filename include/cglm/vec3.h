@@ -374,7 +374,7 @@ glm_vec3_scale_as(const vec3 v, float s, vec3 dest) {
   float norm;
   norm = glm_vec3_norm(v);
 
-  if (CGLM_UNLIKELY(norm < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY(norm == 0.0f)) {
     glm_vec3_zero(dest);
     return;
   }
@@ -653,7 +653,7 @@ glm_vec3_normalize(vec3 v) {
 
   norm = glm_vec3_norm(v);
 
-  if (CGLM_UNLIKELY(norm < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY(norm == 0.0f)) {
     v[0] = v[1] = v[2] = 0.0f;
     return;
   }
@@ -674,7 +674,7 @@ glm_vec3_normalize_to(const vec3 v, vec3 dest) {
 
   norm = glm_vec3_norm(v);
 
-  if (CGLM_UNLIKELY(norm < FLT_EPSILON)) {
+  if (CGLM_UNLIKELY(norm == 0.0f)) {
     glm_vec3_zero(dest);
     return;
   }

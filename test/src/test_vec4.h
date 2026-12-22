@@ -426,6 +426,14 @@ TEST_IMPL(GLM_PREFIX, vec4_scale_as) {
   ASSERT(test_eq(v1[2] * norm, v2[2]))
   ASSERT(test_eq(v1[3] * norm, v2[3]))
 
+  {
+    vec4 v = {0.0f, 1e-10f};
+
+    GLM(vec4_scale_as)(v, 2.0f, v);
+    ASSERT(test_eq(v[0], 0.0f))
+    ASSERT(test_eq(v[1], 2.0f))
+  }
+
   TEST_SUCCESS
 }
 
@@ -721,6 +729,12 @@ TEST_IMPL(GLM_PREFIX, vec4_normalize) {
   GLM(vec4_normalize)(v1);
   ASSERTIFY(test_assert_vec4_eq(v1, GLM_VEC4_ZERO))
 
+  v1[0] = 0.0f;
+  v1[1] = 1e-4f;
+  v1[2] = v1[3] = 0.0f;
+  GLM(vec4_normalize)(v1);
+  ASSERT(test_eq(v1[1], 1.0f))
+
   TEST_SUCCESS
 }
 
@@ -751,6 +765,12 @@ TEST_IMPL(GLM_PREFIX, vec4_normalize_to) {
   glm_vec4_zero(v1);
   GLM(vec4_normalize_to)(v1, v2);
   ASSERTIFY(test_assert_vec4_eq(v2, GLM_VEC4_ZERO))
+
+  v1[0] = 0.0f;
+  v1[1] = 1e-4f;
+  v1[2] = v1[3] = 0.0f;
+  GLM(vec4_normalize_to)(v1, v2);
+  ASSERT(test_eq(v2[1], 1.0f))
 
   TEST_SUCCESS
 }

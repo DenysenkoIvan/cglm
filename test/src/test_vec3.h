@@ -447,6 +447,14 @@ TEST_IMPL(GLM_PREFIX, vec3_scale_as) {
   ASSERT(test_eq(v1[1] * norm, v2[1]))
   ASSERT(test_eq(v1[2] * norm, v2[2]))
 
+  {
+    vec3 v = {0.0f, 1e-10f};
+
+    GLM(vec3_scale_as)(v, 2.0f, v);
+    ASSERT(test_eq(v[0], 0.0f))
+    ASSERT(test_eq(v[1], 2.0f))
+  }
+
   TEST_SUCCESS
 }
 
@@ -844,6 +852,13 @@ TEST_IMPL(GLM_PREFIX, vec3_crossn) {
   glm_normalize(v4);
 
   ASSERTIFY(test_assert_vec3_eq(v3, v4))
+
+  v1[0] = 0.0001f; v1[1] = 0.0f;    v1[2] = 0.0f;
+  v2[0] = 0.0f;    v2[1] = 0.0001f; v2[2] = 0.0f;
+  GLM(vec3_crossn)(v1, v2, v3);
+  ASSERT(test_eq(v3[0], 0.0f))
+  ASSERT(test_eq(v3[1], 0.0f))
+  ASSERT(test_eq(v3[2], 1.0f))
 
   TEST_SUCCESS
 }
