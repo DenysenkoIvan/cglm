@@ -274,6 +274,15 @@ TEST_IMPL(GLM_PREFIX, mat4_transpose_to) {
 
   ASSERTIFY(test_assert_mat4_eqt(mat, m1))
 
+  {
+    mat4 src, trans;
+
+    test_rand_mat4(src);
+    GLM(mat4_transpose_to)(src, trans);
+    GLM(mat4_transpose_to)(src, src);
+    ASSERTIFY(test_assert_mat4_eq(src, trans))
+  }
+
   TEST_SUCCESS
 }
 

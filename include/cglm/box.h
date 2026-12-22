@@ -113,8 +113,10 @@ glm_aabb_crop_until(CGLM_CONST vec3 box[2],
                     CGLM_CONST vec3 cropBox[2],
                     CGLM_CONST vec3 clampBox[2],
                     vec3 dest[2]) {
-  glm_aabb_crop(box, cropBox, dest);
-  glm_aabb_merge(clampBox, dest, dest);
+  vec3 cropped[2];
+
+  glm_aabb_crop(box, cropBox, cropped);
+  glm_aabb_merge(clampBox, cropped, dest);
 }
 
 /*!

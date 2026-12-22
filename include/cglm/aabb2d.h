@@ -131,8 +131,10 @@ glm_aabb2d_crop_until(CGLM_CONST vec2 aabb[2],
                       CGLM_CONST vec2 cropAabb[2],
                       CGLM_CONST vec2 clampAabb[2],
                       vec2 dest[2]) {
-  glm_aabb2d_crop(aabb, cropAabb, dest);
-  glm_aabb2d_merge(clampAabb, dest, dest);
+  vec2 cropped[2];
+
+  glm_aabb2d_crop(aabb, cropAabb, cropped);
+  glm_aabb2d_merge(clampAabb, cropped, dest);
 }
 
 /*!

@@ -152,6 +152,15 @@ TEST_IMPL(GLM_PREFIX, mat2_transpose_to) {
 
   ASSERTIFY(test_assert_mat2_eqt(mat, m1))
 
+  {
+    mat2 src, trans;
+
+    test_rand_mat2(src);
+    GLM(mat2_transpose_to)(src, trans);
+    GLM(mat2_transpose_to)(src, src);
+    ASSERTIFY(test_assert_mat2_eq(src, trans))
+  }
+
   TEST_SUCCESS
 }
 
@@ -177,6 +186,15 @@ TEST_IMPL(GLM_PREFIX, mat2_mulv) {
 
   for (i = 0; i < 2; i++) {
     ASSERT(test_eq(res[i], v[0] * mat[0][i] + v[1] * mat[1][i]))
+  }
+
+  {
+    mat2 m = {{0.0f, 1.0f}, {-1.0f, 0.0f}};
+    vec2 v = {1.0f, 2.0f};
+
+    GLM(mat2_mulv)(m, v, v);
+    ASSERT(test_eq(v[0], -2.0f))
+    ASSERT(test_eq(v[1],  1.0f))
   }
 
   TEST_SUCCESS

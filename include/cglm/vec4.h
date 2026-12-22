@@ -1300,13 +1300,14 @@ glm_vec4_make(const float * __restrict src, vec4 dest) {
 CGLM_INLINE
 void
 glm_vec4_reflect(const vec4 v, const vec4 n, vec4 dest) {
-  vec4 temp;
+  vec4  temp;
+  float w = v[3];
 
   /* TODO: direct simd touch */
   glm_vec4_scale(n, 2.0f * glm_vec4_dot(v, n), temp);
   glm_vec4_sub(v, temp, dest);
 
-  dest[3] = v[3];
+  dest[3] = w;
 }
 
 /*!
@@ -1330,6 +1331,7 @@ glm_vec4_reflect(const vec4 v, const vec4 n, vec4 dest) {
 CGLM_INLINE
 bool
 glm_vec4_refract(const vec4 v, const vec4 n, float eta, vec4 dest) {
+  vec4  temp;
   float ndi, eni, k;
 
   ndi = glm_vec4_dot(n, v);
@@ -1341,8 +1343,10 @@ glm_vec4_refract(const vec4 v, const vec4 n, float eta, vec4 dest) {
     return false;
   }
 
-  glm_vec4_scale(v, eta, dest);
-  glm_vec4_mulsubs(n, eni + sqrtf(k), dest);
+  glm_vec4_scale(v, eta, temp);
+  glm_vec4_mulsubs(n, eni + sqrtf(k), temp);
+  glm_vec4_copy(temp, dest);
+
   return true;
 }
 

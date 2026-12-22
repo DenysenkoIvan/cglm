@@ -517,6 +517,22 @@ TEST_IMPL(GLM_PREFIX, quat_mul) {
 
   ASSERTIFY(test_assert_quat_eq(q3, q4))
 
+  {
+    versor p, q, pq, t;
+
+    test_rand_quat(p);
+    test_rand_quat(q);
+    GLM(quat_mul)(p, q, pq);
+
+    glm_quat_copy(p, t);
+    GLM(quat_mul)(t, q, t);
+    ASSERTIFY(test_assert_quat_eq(t, pq))
+
+    glm_quat_copy(q, t);
+    GLM(quat_mul)(p, t, t);
+    ASSERTIFY(test_assert_quat_eq(t, pq))
+  }
+
   TEST_SUCCESS
 }
 

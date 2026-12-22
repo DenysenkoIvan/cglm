@@ -181,8 +181,10 @@ glm_mat2_mul(CGLM_CONST mat2 m1, CGLM_CONST mat2 m2, mat2 dest) {
 CGLM_INLINE
 void
 glm_mat2_mulv(CGLM_CONST mat2 m, const vec2 v, vec2 dest) {
-  dest[0] = m[0][0] * v[0] + m[1][0] * v[1];
-  dest[1] = m[0][1] * v[0] + m[1][1] * v[1];
+  vec2 res;
+  res[0] = m[0][0] * v[0] + m[1][0] * v[1];
+  res[1] = m[0][1] * v[0] + m[1][1] * v[1];
+  glm_vec2_copy(res, dest);
 }
 
 /*!
@@ -199,9 +201,11 @@ glm_mat2_transpose_to(CGLM_CONST mat2 mat, mat2 dest) {
 #elif defined( __SSE__ ) || defined( __SSE2__ )
   glm_mat2_transp_sse2(mat, dest);
 #else
+  float m01 = mat[0][1];
+
   dest[0][0] = mat[0][0];
   dest[0][1] = mat[1][0];
-  dest[1][0] = mat[0][1];
+  dest[1][0] = m01;
   dest[1][1] = mat[1][1];
 #endif
 }

@@ -2066,5 +2066,11 @@ TEST_IMPL(GLM_PREFIX, vec3_refract) {
     ASSERT(r == false);
   }
 
+  glm_vec3_copy((vec3){0.6f, -0.8f, 0.0f}, v);
+  glm_vec3_copy((vec3){0.0f, 1.0f, 0.0f}, N);
+  GLM(vec3_refract)(v, N, 0.7f, dest);
+  GLM(vec3_refract)(v, N, 0.7f, N);
+  ASSERTIFY(test_assert_vec3_eq(N, dest))
+
   TEST_SUCCESS
 }

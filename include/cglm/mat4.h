@@ -528,14 +528,17 @@ glm_mat4_transpose_to(CGLM_CONST mat4 m, mat4 dest) {
 #elif defined(CGLM_NEON_FP)
   glm_mat4_transp_neon(m, dest);
 #else
-  dest[0][0] = m[0][0]; dest[1][0] = m[0][1];
-  dest[0][1] = m[1][0]; dest[1][1] = m[1][1];
-  dest[0][2] = m[2][0]; dest[1][2] = m[2][1];
-  dest[0][3] = m[3][0]; dest[1][3] = m[3][1];
-  dest[2][0] = m[0][2]; dest[3][0] = m[0][3];
-  dest[2][1] = m[1][2]; dest[3][1] = m[1][3];
-  dest[2][2] = m[2][2]; dest[3][2] = m[2][3];
-  dest[2][3] = m[3][2]; dest[3][3] = m[3][3];
+  float m01 = m[0][1], m02 = m[0][2], m03 = m[0][3],
+        m12 = m[1][2], m13 = m[1][3], m23 = m[2][3];
+
+  dest[0][0] = m[0][0]; dest[0][1] = m[1][0];
+  dest[0][2] = m[2][0]; dest[0][3] = m[3][0];
+  dest[1][0] = m01;     dest[1][1] = m[1][1];
+  dest[1][2] = m[2][1]; dest[1][3] = m[3][1];
+  dest[2][0] = m02;     dest[2][1] = m12;
+  dest[2][2] = m[2][2]; dest[2][3] = m[3][2];
+  dest[3][0] = m03;     dest[3][1] = m13;
+  dest[3][2] = m23;     dest[3][3] = m[3][3];
 #endif
 }
 
@@ -547,19 +550,7 @@ glm_mat4_transpose_to(CGLM_CONST mat4 m, mat4 dest) {
 CGLM_INLINE
 void
 glm_mat4_transpose(mat4 m) {
-#if defined(__wasm__) && defined(__wasm_simd128__)
-  glm_mat4_transp_wasm(m, m);
-#elif defined(__AVX__)
-  glm_mat4_transp_avx(m, m);
-#elif defined( __SSE__ ) || defined( __SSE2__ )
-  glm_mat4_transp_sse2(m, m);
-#elif defined(CGLM_NEON_FP)
-  glm_mat4_transp_neon(m, m);
-#else
-  mat4 d;
-  glm_mat4_transpose_to(m, d);
-  glm_mat4_ucopy(d, m);
-#endif
+  glm_mat4_transpose_to(m, m);
 }
 
 /*!

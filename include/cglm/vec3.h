@@ -1250,6 +1250,7 @@ glm_vec3_reflect(const vec3 v, const vec3 n, vec3 dest) {
 CGLM_INLINE
 bool
 glm_vec3_refract(const vec3 v, const vec3 n, float eta, vec3 dest) {
+  vec3  temp;
   float ndi, eni, k;
 
   ndi = glm_vec3_dot(n, v);
@@ -1261,8 +1262,10 @@ glm_vec3_refract(const vec3 v, const vec3 n, float eta, vec3 dest) {
     return false;
   }
 
-  glm_vec3_scale(v, eta, dest);
-  glm_vec3_mulsubs(n, eni + sqrtf(k), dest);
+  glm_vec3_scale(v, eta, temp);
+  glm_vec3_mulsubs(n, eni + sqrtf(k), temp);
+  glm_vec3_copy(temp, dest);
+
   return true;
 }
 

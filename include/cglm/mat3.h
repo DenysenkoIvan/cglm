@@ -190,14 +190,16 @@ glm_mat3_mul(CGLM_CONST mat3 m1, CGLM_CONST mat3 m2, mat3 dest) {
 CGLM_INLINE
 void
 glm_mat3_transpose_to(CGLM_CONST mat3 m, mat3 dest) {
+  float m01 = m[0][1], m02 = m[0][2], m12 = m[1][2];
+
   dest[0][0] = m[0][0];
   dest[0][1] = m[1][0];
   dest[0][2] = m[2][0];
-  dest[1][0] = m[0][1];
+  dest[1][0] = m01;
   dest[1][1] = m[1][1];
   dest[1][2] = m[2][1];
-  dest[2][0] = m[0][2];
-  dest[2][1] = m[1][2];
+  dest[2][0] = m02;
+  dest[2][1] = m12;
   dest[2][2] = m[2][2];
 }
 
@@ -209,21 +211,7 @@ glm_mat3_transpose_to(CGLM_CONST mat3 m, mat3 dest) {
 CGLM_INLINE
 void
 glm_mat3_transpose(mat3 m) {
-  CGLM_ALIGN_MAT mat3 tmp;
-
-  tmp[0][1] = m[1][0];
-  tmp[0][2] = m[2][0];
-  tmp[1][0] = m[0][1];
-  tmp[1][2] = m[2][1];
-  tmp[2][0] = m[0][2];
-  tmp[2][1] = m[1][2];
-
-  m[0][1] = tmp[0][1];
-  m[0][2] = tmp[0][2];
-  m[1][0] = tmp[1][0];
-  m[1][2] = tmp[1][2];
-  m[2][0] = tmp[2][0];
-  m[2][1] = tmp[2][1];
+  glm_mat3_transpose_to(m, m);
 }
 
 /*!
