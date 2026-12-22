@@ -187,3 +187,23 @@ TEST_IMPL(mat4s_spin) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(vec4s_frustum_corners_at) {
+  vec4s corners[8], plane[8], unused = {{7.0f, 7.0f, 7.0f, 7.0f}};
+  mat4s proj;
+  int   i;
+
+  for (i = 0; i < 8; i++)
+    plane[i] = unused;
+
+  glm_perspective(1.0f, 1.5f, 1.0f, 100.0f, proj.raw);
+  glms_frustum_corners(glms_mat4_inv(proj), corners);
+  glms_frustum_corners_at(corners, 20.0f, 100.0f, plane);
+
+  for (i = 0; i < 4; i++) {
+    ASSERT(fabsf(fabsf(plane[i].raw[2]) - 20.8f) < 0.01f)
+    ASSERTIFY(test_assert_vec4_eq(plane[i + 4].raw, unused.raw))
+  }
+
+  TEST_SUCCESS
+}
