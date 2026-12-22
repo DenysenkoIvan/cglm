@@ -37,3 +37,13 @@ TEST_IMPL(GLM_PREFIX, plane_normalize) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, ease_bounce_inout) {
+  ASSERT(test_eq(GLM(ease_bounce_inout)(0.0f), 0.0f))
+  ASSERT(test_eq(GLM(ease_bounce_inout)(0.5f), 0.5f))
+  ASSERT(test_eq(GLM(ease_bounce_inout)(1.0f), 1.0f))
+  ASSERT(test_eq(GLM(ease_bounce_inout)(0.2f),
+                 0.5f * GLM(ease_bounce_in)(0.4f)))
+
+  TEST_SUCCESS
+}

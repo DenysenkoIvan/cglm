@@ -391,7 +391,9 @@ TEST_DECLARE(glmc_project)
 
 /* plane */
 TEST_DECLARE(glm_plane_normalize)
+TEST_DECLARE(glm_ease_bounce_inout)
 TEST_DECLARE(glmc_plane_normalize)
+TEST_DECLARE(glmc_ease_bounce_inout)
 
 /* noise */
 TEST_DECLARE(glm_perlin_vec4)
@@ -1643,7 +1645,9 @@ TEST_LIST {
   
   /* plane */
   TEST_ENTRY(glm_plane_normalize)
+  TEST_ENTRY(glm_ease_bounce_inout)
   TEST_ENTRY(glmc_plane_normalize)
+  TEST_ENTRY(glmc_ease_bounce_inout)
 
   /* noise */
   TEST_ENTRY(glm_perlin_vec4)
