@@ -52,3 +52,38 @@ TEST_IMPL(GLM_PREFIX, persp_decomp_xy_lh_zo) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, frustum_lh_zo) {
+  mat4  proj;
+  vec4  v, nearLB = {-0.4f, -0.3f, 0.5f, 1.0f},
+        farRT  = {70.0f, 60.0f, 50.0f, 1.0f};
+  float n, f, t, b, l, r;
+
+  GLM(frustum_lh_zo)(-0.4f, 0.7f, -0.3f, 0.6f, 0.5f, 50.0f, proj);
+
+  glm_mat4_mulv(proj, nearLB, v);
+  ASSERT(test_eq(v[0] / v[3], -1.0f))
+  ASSERT(test_eq(v[1] / v[3], -1.0f))
+  ASSERT(test_eq(v[2] / v[3], 0.0f))
+
+  glm_mat4_mulv(proj, farRT, v);
+  ASSERT(test_eq(v[0] / v[3], 1.0f))
+  ASSERT(test_eq(v[1] / v[3], 1.0f))
+  ASSERT(test_eq(v[2] / v[3], 1.0f))
+
+  GLM(persp_decomp_lh_zo)(proj, &n, &f, &t, &b, &l, &r);
+  ASSERT(fabsf(l + 0.4f) < 0.0001f)
+  ASSERT(fabsf(r - 0.7f) < 0.0001f)
+  ASSERT(fabsf(b + 0.3f) < 0.0001f)
+  ASSERT(fabsf(t - 0.6f) < 0.0001f)
+
+  l = r = t = b = 0.0f;
+  GLM(persp_decomp_x_lh_zo)(proj, &l, &r);
+  GLM(persp_decomp_y_lh_zo)(proj, &t, &b);
+  ASSERT(fabsf(l + 0.4f) < 0.0001f)
+  ASSERT(fabsf(r - 0.7f) < 0.0001f)
+  ASSERT(fabsf(b + 0.3f) < 0.0001f)
+  ASSERT(fabsf(t - 0.6f) < 0.0001f)
+
+  TEST_SUCCESS
+}
