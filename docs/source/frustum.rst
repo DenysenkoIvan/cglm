@@ -13,8 +13,9 @@ yourself.
 **vec4** is used to speed up functions need to corners. This is why frustum
 functions use *vec4* instead of *vec3*
 
-Currently related-functions use [-1, 1] clip space configuration to extract
-corners but you can override it by prodiving **GLM_CUSTOM_CLIPSPACE** macro.
+Related functions use the clip space configuration (near is 0 with
+**CGLM_FORCE_DEPTH_ZERO_TO_ONE**, otherwise -1) to extract corners but you can
+override it by prodiving **GLM_CUSTOM_CLIPSPACE** macro.
 If you provide it then you have to all bottom macros as *vec4*
 
 Current configuration:

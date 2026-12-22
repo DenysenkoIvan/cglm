@@ -37,10 +37,17 @@
 #ifndef GLM_CUSTOM_CLIPSPACE
 
 /* near */
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+#define GLM_CSCOORD_LBN {-1.0f, -1.0f,  0.0f, 1.0f}
+#define GLM_CSCOORD_LTN {-1.0f,  1.0f,  0.0f, 1.0f}
+#define GLM_CSCOORD_RTN { 1.0f,  1.0f,  0.0f, 1.0f}
+#define GLM_CSCOORD_RBN { 1.0f, -1.0f,  0.0f, 1.0f}
+#else
 #define GLM_CSCOORD_LBN {-1.0f, -1.0f, -1.0f, 1.0f}
 #define GLM_CSCOORD_LTN {-1.0f,  1.0f, -1.0f, 1.0f}
 #define GLM_CSCOORD_RTN { 1.0f,  1.0f, -1.0f, 1.0f}
 #define GLM_CSCOORD_RBN { 1.0f, -1.0f, -1.0f, 1.0f}
+#endif
 
 /* far */
 #define GLM_CSCOORD_LBF {-1.0f, -1.0f,  1.0f, 1.0f}
@@ -78,7 +85,11 @@ glm_frustum_planes(CGLM_CONST mat4 m, vec4 dest[6]) {
   glm_vec4_sub(t[3], t[0], dest[1]); /* right  */
   glm_vec4_add(t[3], t[1], dest[2]); /* bottom */
   glm_vec4_sub(t[3], t[1], dest[3]); /* top    */
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+  glm_vec4_copy(t[2], dest[4]);      /* near   */
+#else
   glm_vec4_add(t[3], t[2], dest[4]); /* near   */
+#endif
   glm_vec4_sub(t[3], t[2], dest[5]); /* far    */
 
   glm_plane_normalize(dest[0]);
