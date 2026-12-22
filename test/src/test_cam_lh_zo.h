@@ -8,6 +8,8 @@
 #include "test_common.h"
 #include "../../include/cglm/clipspace/persp_lh_zo.h"
 #include "../../include/cglm/call/clipspace/persp_lh_zo.h"
+#include "../../include/cglm/clipspace/ortho_lh_zo.h"
+#include "../../include/cglm/call/clipspace/ortho_lh_zo.h"
 
 TEST_IMPL(GLM_PREFIX, perspective_lh_zo) {
   mat4 dst;
@@ -84,6 +86,34 @@ TEST_IMPL(GLM_PREFIX, frustum_lh_zo) {
   ASSERT(fabsf(r - 0.7f) < 0.0001f)
   ASSERT(fabsf(b + 0.3f) < 0.0001f)
   ASSERT(fabsf(t - 0.6f) < 0.0001f)
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, ortho_aabb_lh_zo) {
+  mat4 proj;
+  vec3 box[2] = {{-2.0f, -3.0f, 1.0f}, {4.0f, 5.0f, 9.0f}};
+  vec4 v, min = {-2.0f, -3.0f, 1.0f, 1.0f}, max = {4.0f, 5.0f, 9.0f, 1.0f};
+
+  GLM(ortho_aabb_lh_zo)(box, proj);
+  glm_mat4_mulv(proj, min, v);
+  ASSERT(test_eq(v[0], -1.0f))
+  ASSERT(test_eq(v[1], -1.0f))
+  ASSERT(test_eq(v[2], 0.0f))
+  glm_mat4_mulv(proj, max, v);
+  ASSERT(test_eq(v[0], 1.0f))
+  ASSERT(test_eq(v[1], 1.0f))
+  ASSERT(test_eq(v[2], 1.0f))
+
+  GLM(ortho_aabb_p_lh_zo)(box, 1.0f, proj);
+  max[0] += 1.0f; max[1] += 1.0f; max[2] += 1.0f;
+  glm_mat4_mulv(proj, max, v);
+  ASSERT(test_eq(v[0], 1.0f))
+  ASSERT(test_eq(v[2], 1.0f))
+
+  GLM(ortho_aabb_pz_lh_zo)(box, 1.0f, proj);
+  glm_mat4_mulv(proj, max, v);
+  ASSERT(test_eq(v[2], 1.0f))
 
   TEST_SUCCESS
 }
