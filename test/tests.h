@@ -349,6 +349,7 @@ TEST_DECLARE(glmc_mat2x4_scale)
 
 /* camera (incl [LR]H cross [NZ]O) */
 TEST_DECLARE(glm_perspective_lh_zo)
+TEST_DECLARE(glm_persp_decomp_xy_lh_zo)
 TEST_DECLARE(glm_perspective_rh_zo)
 TEST_DECLARE(glm_perspective_lh_no)
 TEST_DECLARE(glm_perspective_rh_no)
@@ -356,6 +357,7 @@ TEST_DECLARE(glm_camera_lookat)
 TEST_DECLARE(glm_camera_decomp)
 
 TEST_DECLARE(glmc_perspective_lh_zo)
+TEST_DECLARE(glmc_persp_decomp_xy_lh_zo)
 TEST_DECLARE(glmc_perspective_rh_zo)
 TEST_DECLARE(glmc_perspective_lh_no)
 TEST_DECLARE(glmc_perspective_rh_no)
@@ -1584,6 +1586,7 @@ TEST_LIST {
 
   /* camera (incl [LR]H cross [NZ]O) */
   TEST_ENTRY(glm_perspective_lh_zo)
+  TEST_ENTRY(glm_persp_decomp_xy_lh_zo)
   TEST_ENTRY(glm_perspective_rh_zo)
   TEST_ENTRY(glm_perspective_lh_no)
   TEST_ENTRY(glm_perspective_rh_no)
@@ -1591,6 +1594,7 @@ TEST_LIST {
   TEST_ENTRY(glm_camera_decomp)
 
   TEST_ENTRY(glmc_perspective_lh_zo)
+  TEST_ENTRY(glmc_persp_decomp_xy_lh_zo)
   TEST_ENTRY(glmc_perspective_rh_zo)
   TEST_ENTRY(glmc_perspective_lh_no)
   TEST_ENTRY(glmc_perspective_rh_no)

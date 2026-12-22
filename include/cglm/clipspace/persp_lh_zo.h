@@ -298,7 +298,7 @@ glm_persp_decomp_x_lh_zo(CGLM_CONST mat4 proj,
   m00 = proj[0][0];
   m20 = proj[2][0];
 
-  nearZ = proj[3][2] / (proj[3][3]);
+  nearZ = proj[3][2] / -proj[2][2];
   *left   = nearZ * (m20 - 1.0f) / m00;
   *right  = nearZ * (m20 + 1.0f) / m00;
 }
@@ -323,7 +323,7 @@ glm_persp_decomp_y_lh_zo(CGLM_CONST mat4 proj,
   m21 = proj[2][1];
   m11 = proj[1][1];
 
-  nearZ = proj[3][2] / (proj[3][3]);
+  nearZ = proj[3][2] / -proj[2][2];
   *bottom = nearZ * (m21 - 1) / m11;
   *top    = nearZ * (m21 + 1) / m11;
 }

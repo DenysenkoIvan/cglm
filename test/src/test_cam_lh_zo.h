@@ -36,3 +36,19 @@ TEST_IMPL(GLM_PREFIX, perspective_lh_zo) {
 
   return test_assert_mat4_eq(dst, cmp);
 }
+
+TEST_IMPL(GLM_PREFIX, persp_decomp_xy_lh_zo) {
+  mat4  proj;
+  float t, b, l, r;
+
+  GLM(frustum_lh_zo)(-0.4f, 0.4f, -0.3f, 0.3f, 0.5f, 50.0f, proj);
+  GLM(persp_decomp_x_lh_zo)(proj, &l, &r);
+  GLM(persp_decomp_y_lh_zo)(proj, &t, &b);
+
+  ASSERT(fabsf(l + 0.4f) < 0.0001f)
+  ASSERT(fabsf(r - 0.4f) < 0.0001f)
+  ASSERT(fabsf(b + 0.3f) < 0.0001f)
+  ASSERT(fabsf(t - 0.3f) < 0.0001f)
+
+  TEST_SUCCESS
+}
