@@ -107,12 +107,11 @@ glm_ray_sphere(const vec3 origin,
                float * __restrict t1,
                float * __restrict t2) {
   vec3  dp;
-  float r2, ddp, dpp, dscr, q, tmp, _t1, _t2;
+  float r2, ddp, dscr;
 
   glm_vec3_sub(s, origin, dp);
 
   ddp = glm_vec3_dot(dir, dp);
-  dpp = glm_vec3_norm2(dp);
 
   /* compute the remedy term for numerical stability */
   glm_vec3_mulsubs(dir, ddp, dp); /* dp: remedy term */
@@ -126,33 +125,12 @@ glm_ray_sphere(const vec3 origin,
   }
 
   dscr = sqrtf(dscr);
-  q    = (ddp >= 0.0f) ? (ddp + dscr) : (ddp - dscr);
 
-  /*
-     include Press, William H., Saul A. Teukolsky,
-     William T. Vetterling, and Brian P. Flannery,
-     "Numerical Recipes in C," Cambridge University Press, 1992.
-   */
-  _t1 = q;
-  _t2 = (dpp - r2) / q;
+  *t1 = ddp - dscr;
+  *t2 = ddp + dscr;
 
-  /* adjust t1 and t2 to ensure t1 is the closer intersection */
-  if (_t1 > _t2) {
-    tmp = _t1;
-    _t1 = _t2;
-    _t2 = tmp;
-  }
-
-  *t1 = _t1;
-  *t2 = _t2;
-
-  /* check if the closest intersection (t1) is behind the ray's origin */
-  if (_t1 < 0.0f && _t2 < 0.0f) {
-    /* both intersections are behind the ray, no visible intersection */
-    return false;
-  }
-
-  return true;
+  /* if the second one is behind the ray's origin, both are */
+  return *t2 >= 0.0f;
 }
 
 /*!

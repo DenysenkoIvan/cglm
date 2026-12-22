@@ -74,6 +74,12 @@ TEST_IMPL(GLM_PREFIX, ray_sphere) {
   ASSERT(hit); /* Expect an intersection */
   ASSERT(t1 > 0 && t2 > 0); /* Intersections at t1 and t2 */
 
+  hit = GLM(ray_sphere)((vec3){0.0f, 1.0f, 0.0f}, (vec3){1.0f, 0.0f, 0.0f},
+                        (vec4){0.0f, 0.0f, 0.0f, 1.0f}, &t1, &t2);
+  ASSERT(hit)
+  ASSERT(test_eq(t1, 0.0f))
+  ASSERT(test_eq(t2, 0.0f))
+
   TEST_SUCCESS
 }
 
