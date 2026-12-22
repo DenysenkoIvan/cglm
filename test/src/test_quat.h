@@ -992,7 +992,7 @@ TEST_IMPL(GLM_PREFIX, quat_slerp) {
 
   q1[0] = 10.0f;
   GLM(quat_slerp)(q1, q2, 1.0f, q3);
-  ASSERTIFY(test_assert_quat_eq(q1, q3));
+  ASSERTIFY(test_assert_quat_eq(q2, q3));
 
   glm_quatv(q1, glm_rad(30.001f), v1);
   glm_quatv(q2, glm_rad(30.002f), v1);
@@ -1011,6 +1011,41 @@ TEST_IMPL(GLM_PREFIX, quat_slerp) {
   ASSERT(glm_quat_angle(q3) > glm_rad(30.0f));
   ASSERT(glm_quat_angle(q3) < glm_rad(90.0f));
   ASSERTIFY(test_assert_vec3_eq(v1, v2))
+
+  glm_quatv(q1, 1.0f, GLM_ZUP);
+  glm_quatv(q2, 1.0005f, GLM_ZUP);
+  glm_quatv(q4, 1.00025f, GLM_ZUP);
+  glm_vec4_negate(q2);
+  GLM(quat_slerp)(q1, q2, 0.5f, q3);
+  ASSERT(test_eq(glm_quat_norm(q3), 1.0f))
+  ASSERT(test_eq(fabsf(glm_quat_dot(q3, q4)), 1.0f))
+
+  glm_quatv(q2, 2.0f, GLM_ZUP);
+  GLM(quat_slerp)(q1, q2, 0.25f, q3);
+  glm_quatv(q4, 1.25f, GLM_ZUP);
+  ASSERTIFY(test_assert_quat_eq(q3, q4))
+  GLM(quat_slerp)(q1, q2, 1.5f, q3);
+  glm_quatv(q4, 2.5f, GLM_ZUP);
+  ASSERTIFY(test_assert_quat_eq(q3, q4))
+  GLM(quat_slerp)(q1, q2, -0.5f, q3);
+  glm_quatv(q4, 0.5f, GLM_ZUP);
+  ASSERTIFY(test_assert_quat_eq(q3, q4))
+
+  glm_quatv(q2, 1.0003f, GLM_ZUP);
+  GLM(quat_slerp)(q1, q2, 1.0f, q3);
+  ASSERTIFY(test_assert_quat_eq(q3, q2))
+  GLM(quat_slerp)(q1, q2, 0.0f, q3);
+  ASSERTIFY(test_assert_quat_eq(q3, q1))
+
+  glm_quatv(q2, 1.002f, GLM_ZUP);
+  glm_vec4_scale(q1, 1.000006f, q4);
+  glm_vec4_scale(q2, 1.000006f, q2);
+  GLM(quat_slerp)(q4, q2, 1.0f, q3);
+  ASSERTIFY(test_assert_quat_eq(q3, q2))
+
+  glm_quatv(q2, 1.02f, GLM_ZUP);
+  GLM(quat_slerp)(q1, q2, 0.5f, q3);
+  ASSERT(fabsf(glm_quat_norm(q3) - 1.0f) < 0.000001f)
 
   TEST_SUCCESS
 }

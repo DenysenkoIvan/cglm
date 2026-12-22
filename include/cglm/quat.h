@@ -728,21 +728,16 @@ glm_quat_slerp(const versor from, const versor to, float t, versor dest) {
   cosTheta = glm_quat_dot(from, to);
   glm_quat_copy(from, q1);
 
-  if (fabsf(cosTheta) >= 1.0f) {
-    glm_quat_copy(q1, dest);
-    return;
-  }
-
   if (cosTheta < 0.0f) {
     glm_vec4_negate(q1);
     cosTheta = -cosTheta;
   }
 
-  sinTheta = sqrtf(1.0f - cosTheta * cosTheta);
+  sinTheta = sqrtf(glm_max((1.0f - cosTheta) * (1.0f + cosTheta), 0.0f));
 
   /* LERP to avoid zero division */
   if (fabsf(sinTheta) < 0.001f) {
-    glm_quat_lerp(from, to, t, dest);
+    glm_quat_lerp(q1, to, t, dest);
     return;
   }
 
